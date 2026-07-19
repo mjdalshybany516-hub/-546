@@ -1,0 +1,105 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Employee
+{
+    string name;
+    string job;
+    float salary;
+};
+
+void inputEmployees(Employee emp[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cout << "Enter name: ";
+        cin >> emp[i].name;
+
+        cout << "Enter job: ";
+        cin >> emp[i].job;
+
+        cout << "Enter salary: ";
+        cin >> emp[i].salary;
+    }
+}
+
+void printEmployees(Employee emp[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cout << "\nEmployee " << i + 1 << endl;
+        cout << "Name: " << emp[i].name << endl;
+        cout << "Job: " << emp[i].job << endl;
+        cout << "Salary: " << emp[i].salary << endl;
+    }
+}
+
+void updateSalary(Employee emp[], int size, string searchName, float newSalary)
+{
+    bool found = false;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (emp[i].name == searchName)
+        {
+            emp[i].salary = newSalary;
+            found = true;
+            break;
+        }
+    }
+
+    if (found == false)
+    {
+        cout << "غير موجود" << endl;
+    }
+}
+
+void printByJob(Employee emp[], int size, string searchJob)
+{
+    bool found = false;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (emp[i].job == searchJob)
+        {
+            cout << "\nName: " << emp[i].name << endl;
+            cout << "Job: " << emp[i].job << endl;
+            cout << "Salary: " << emp[i].salary << endl;
+            found = true;
+        }
+    }
+
+    if (found == false)
+    {
+        cout << "غير موجود" << endl;
+    }
+}
+
+int main()
+{
+    Employee emp[4];
+    string name;
+    string job;
+    float newSalary;
+
+    inputEmployees(emp, 4);
+
+    cout << "\nAll Employees:" << endl;
+    printEmployees(emp, 4);
+
+    cout << "\nEnter employee name to update salary: ";
+    cin >> name;
+    cout << "Enter new salary: ";
+    cin >> newSalary;
+    updateSalary(emp, 4, name, newSalary);
+
+    cout << "\nEmployees after update:" << endl;
+    printEmployees(emp, 4);
+
+    cout << "\nEnter job to search: ";
+    cin >> job;
+    printByJob(emp, 4, job);
+
+    return 0;
+}
